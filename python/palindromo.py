@@ -1,21 +1,28 @@
-def es_palindromo(text: str) -> bool:
-    letras = []    
+import unicodedata
+
+def normalizar_texto(text: str) -> str:
+    letras_sin_simbolos = []
+    letras = []
+
     for letra in text:
         if letra.isalpha():
+            letras_sin_simbolos.append(letra)
+
+    texto_sin_simbolos = "".join(letras_sin_simbolos)
+    text_minusculas = texto_sin_simbolos.lower()
+    descompuesto = unicodedata.normalize("NFD",text_minusculas)
+
+    for letra in descompuesto:
+        if unicodedata.category(letra) == "Ll":
             letras.append(letra)
 
-    text_junto = "".join(letras)
-    txt_normalizado = text_junto.lower()
-    if txt_normalizado == txt_normalizado[::-1]:
-        return True
-    else:
-        return False
+    text_sin_acentos = "".join(letras)
+    return text_sin_acentos
 
-texto1 = "hola"
-texto2 = "anita lava la tina"
+def es_palindromo(text: str) -> bool:
+    return text == text[::-1]
 
-resultado1 = es_palindromo(texto1)
-resultado2 = es_palindromo(texto2)
 
-print(f'resultado texto 1: {resultado1}')
-print(f'resultado texto 2: {resultado2}')
+texto = "Ánita lava la tina"
+
+print(es_palindromo(normalizar_texto(texto)))
