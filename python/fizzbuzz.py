@@ -25,4 +25,4 @@ def fizz_buzz(n: int) -> list:
         
 
 
-print(fizz_buzz(30.1))
+print(fizz_buzz(30))
