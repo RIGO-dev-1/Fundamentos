@@ -5,6 +5,8 @@ def multiplo_5(num: int) -> bool:
     return num % 5 == 0
 
 def fizz_buzz(n: int) -> list: 
+    if isinstance(n, bool):
+        raise TypeError("n solo acepta valores int")
     if not isinstance(n,int):
         raise TypeError("n debe de ser un numero entero")
     if n < 1:
@@ -23,6 +25,5 @@ def fizz_buzz(n: int) -> list:
             lista_FizzBuzz.append(numero)
     return lista_FizzBuzz
         
-
 
 print(fizz_buzz(30))
