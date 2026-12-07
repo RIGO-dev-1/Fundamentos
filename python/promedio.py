@@ -6,7 +6,10 @@ def promedio(numeros: list) -> float:
     suma = 0
 
     for numero in numeros:
-            uma += numero
+            if numero != int or float:
+                raise TypeError("Elemento diferente a un numero")
+            suma += numero
+            
 
     resultado = suma / cantidad_numeros
     return resultado
