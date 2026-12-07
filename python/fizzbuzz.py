@@ -25,5 +25,5 @@ def fizz_buzz(n: int) -> list:
             lista_FizzBuzz.append(numero)
     return lista_FizzBuzz
         
-
-print(fizz_buzz(30))
+if __name__ == "__main__":
+    print(fizz_buzz(30))

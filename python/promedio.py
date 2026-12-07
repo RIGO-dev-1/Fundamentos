@@ -15,5 +15,6 @@ def promedio(numeros: list) -> float:
     resultado = suma / cantidad_numeros
     return resultado
 
-lista_numeros = [2, 2]
-print(promedio(lista_numeros))
+if __name__ == "__main__":
+    lista_numeros = [2, 2]
+    print(promedio(lista_numeros))

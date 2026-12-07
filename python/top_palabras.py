@@ -44,7 +44,7 @@ def top_palabras(palabras_limpias: list, n: int) -> list[tuple[str, int]]:
     tupla_ordenado = sorted(tupla_diccionario, key=lambda x: x[1] , reverse=True)
     return tupla_ordenado[:n]
 
-
-palabras = normalizar_palabras("Gato, perro. ¡gato!")
-print(palabras)                 # ['gato', 'perro', 'gato']
-print(top_palabras(palabras, 2))  # [('gato', 2), ('perro', 1)]
+if __name__ == "__main__":
+    palabras = normalizar_palabras("Gato, perro. ¡gato!")
+    print(palabras)                 # ['gato', 'perro', 'gato']
+    print(top_palabras(palabras, 2))  # [('gato', 2), ('perro', 1)]

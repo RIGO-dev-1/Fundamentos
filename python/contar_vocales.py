@@ -27,6 +27,7 @@ def contar_vocales(text: str) -> dict:
             dict_vocales[vocal] += 1
     return dict_vocales
 
-texto = "Ánita lavaaa"
+if __name__ == "__main__":
+    texto = "Ánita lavaaa"
 
-print(contar_vocales(normalizar_texto(texto)))
+    print(contar_vocales(normalizar_texto(texto)))

@@ -25,7 +25,7 @@ def es_palindromo(text: str) -> bool:
     
     return text == text[::-1]
 
+if __name__ == "__main__":
+    texto = "Ánita lava la tina"
 
-texto = "Ánita lava la tina"
-
-print(es_palindromo(normalizar_texto("123")))
+    print(es_palindromo(normalizar_texto("123")))
