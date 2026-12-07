@@ -6,7 +6,7 @@ def promedio(numeros: list) -> float:
     suma = 0
 
     for numero in numeros:
-            if not isinstance(numero, int) and not isinstance(numero, float):
+            if not isinstance(numero, (int, float)):
                 raise TypeError("Elemento diferente a un numero")
             suma += numero
 
