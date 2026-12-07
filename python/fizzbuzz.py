@@ -4,8 +4,13 @@ def multiplo_3(num: int) -> bool:
 def multiplo_5(num: int) -> bool:
     return num % 5 == 0
 
-def Fizz_Buzz(numeros: list) -> list:
+def Fizz_Buzz(numeros: list) -> list: 
     lista_FizzBuzz = []
+
+    if not numeros:
+        lista_FizzBuzz.append("Lista vacia")
+        return lista_FizzBuzz
+    
     for numero in numeros:
         if multiplo_3(numero) and multiplo_5(numero):
             lista_FizzBuzz.append("FizzBuzz")
@@ -18,6 +23,6 @@ def Fizz_Buzz(numeros: list) -> list:
     return lista_FizzBuzz
         
 
-numeros = [1, 2, 3, 4, 5, 19, 15, 20, 30]
+numeros = []
 
 print(Fizz_Buzz(numeros))
