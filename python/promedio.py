@@ -6,13 +6,12 @@ def promedio(numeros: list) -> float:
     suma = 0
 
     for numero in numeros:
-            if numero != int or float:
+            if not isinstance(numero, int) and not isinstance(numero, float):
                 raise TypeError("Elemento diferente a un numero")
             suma += numero
-            
 
     resultado = suma / cantidad_numeros
     return resultado
 
-lista_numeros = [1, "a"]
+lista_numeros = [1, 2]
 print(promedio(lista_numeros))
