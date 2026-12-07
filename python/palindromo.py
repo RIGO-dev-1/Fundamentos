@@ -20,9 +20,12 @@ def normalizar_texto(text: str) -> str:
     return text_sin_acentos
 
 def es_palindromo(text: str) -> bool:
+    if not text:
+        return False
+    
     return text == text[::-1]
 
 
 texto = "Ánita lava la tina"
 
-print(es_palindromo(normalizar_texto(texto)))
+print(es_palindromo(normalizar_texto("123")))
