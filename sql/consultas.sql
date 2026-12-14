@@ -19,10 +19,10 @@ SELECT c.nombre, p.fecha
 FROM clientes as c
 LEFT JOIN pedidos AS p 
     ON p.cliente_id = c.id
-WHERE p.id IS NULL
+WHERE p.id IS NULL;
 
--- 5. Total en pesos de cada pedido (precio × cantidad; une 3 tablas y usa GROUP BY).
-SELECT de.pedido_id, SUM(p.precio * de.cantidad)
+-- 5. Total en pesos de cada pedido (precio × cantidad une 3 tablas y usa GROUP BY).
+SELECT de.pedido_id, SUM(p.precio * de.cantidad) AS 'Total'
 FROM productos AS p
 JOIN detalle_pedidos AS de ON de.producto_id = p.id
 JOIN pedidos AS pe ON de.pedido_id = pe.id
